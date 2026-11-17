@@ -2,7 +2,7 @@ import { ArrowUpRight, Download, Mail, Linkedin, MapPin } from 'lucide-react';
 import Image from 'next/image';
 
 const experience = [
-  { role: 'Senior Data Scientist', company: 'Walmart', date: 'Sep 2025 — Present', detail: 'Predictive analytics for retail use cases including demand forecasting, inventory optimization, customer behavior, product recommendations and pricing analysis.', tools: 'Python · SQL · pandas · NumPy · Spark · Databricks' },
+  { role: 'Senior Data Scientist', company: 'NYU Langone Health', date: 'Sep 2025 — Present', detail: 'Developed AI/ML solutions for healthcare analytics, clinical documentation processing and clinical decision support. Built LLM and RAG workflows for clinical text extraction, summarization and knowledge retrieval, and applied NLP and predictive analytics to healthcare data.', tools: 'Python · SQL · TensorFlow · PyTorch · scikit-learn · LLMs · OpenAI APIs · LangChain · RAG · NLP · MLflow · Docker' },
   { role: 'Data Scientist', company: 'MUFG', date: 'Aug 2022 — Jul 2024', detail: 'Statistical analysis and machine learning for credit risk, consumer lending and portfolio analytics. Supported feature engineering, model validation, portfolio monitoring and KPI reporting.', tools: 'Python · SQL · Apache Spark · PostgreSQL · Informatica · Tableau' },
   { role: 'Data Scientist', company: 'IKEA', date: 'Mar 2021 — Jul 2022', detail: 'Developed analytical models and reporting for customer, sales and operational data. Performed data-quality analysis and built dashboards to communicate business trends.', tools: 'Python · SQL · scikit-learn · XGBoost · Tableau · Power BI' },
 ];
@@ -15,7 +15,7 @@ const skills = [
   ['Development & MLOps', 'Git, GitHub, Docker, Kubernetes, MLflow, data quality, model monitoring'],
 ];
 const projects = [
-  { n: '01', type: 'FORECASTING · RETAIL', title: 'Retail demand forecasting', description: 'A planned end-to-end study using the M5 Forecasting dataset: exploratory analysis, time-based validation, baseline models and forecast evaluation.', status: 'In development' },
+  { n: '01', type: 'HEALTHCARE AI · NLP', title: 'Clinical documentation & knowledge retrieval', description: 'Developed healthcare AI workflows using LLMs, NLP and retrieval-augmented generation to extract and summarize clinical documentation and retrieve relevant information from healthcare knowledge repositories.', status: 'Healthcare project' },
   { n: '02', type: 'RISK · FINANCIAL SERVICES', title: 'Credit risk analysis', description: 'A planned public-dataset case study exploring risk features, classification, validation strategy and model interpretation.', status: 'Planned case study' },
   { n: '03', type: 'BI · BUSINESS ANALYTICS', title: 'Sales & operations analysis', description: 'A planned analytical project combining SQL-based data preparation, business metrics and a concise decision-support dashboard.', status: 'Planned case study' },
 ];
