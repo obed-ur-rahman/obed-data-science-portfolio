@@ -1,295 +1,97 @@
-import { ArrowUpRight, Download, Mail, Linkedin, MapPin } from 'lucide-react';
+'use client';
+
 import Image from 'next/image';
+import { useEffect } from 'react';
+import {
+  ArrowDown, ArrowUpRight, BrainCircuit, BriefcaseBusiness, Code2,
+  Download, Linkedin, Mail, MapPin, Sparkles
+} from 'lucide-react';
+
+const roles = ['Data Scientist', 'AI/ML Engineer', 'Agentic AI Engineer', 'GenAI Specialist'];
 
 const experience = [
-  {
-    role: 'Data Scientist',
-    company: 'Humana',
-    date: 'Sep 2025 — Present',
-    domain: 'Healthcare | Agentic AI | LLM and RAG Systems',
-    detail:
-      'Designed and implemented an enterprise RAG-based LLM system using LangChain, LangGraph and AWS Bedrock, building the pipeline from data ingestion and embeddings through vector retrieval and generation. Integrated OpenAI, Anthropic and Bedrock APIs with enterprise healthcare data sources. Developed multi-step reasoning agents with tool calling, memory and routing logic, reducing analyst research turnaround by four business days. Built LLM evaluation and benchmarking frameworks for performance, hallucination and response quality; prompt optimization improved content classification accuracy by 17%. Established responsible AI controls, safety checks, guardrails, observability and monitoring, and mentored junior AI engineers.',
-    tools:
-      'Python · LangChain · LangGraph · AWS Bedrock · OpenAI · Anthropic · RAG · Vector Search · Embeddings · LLM Evaluation · Responsible AI',
-  },
-  {
-    role: 'Data Scientist',
-    company: 'Capital One',
-    date: 'Mar 2025 — Aug 2025',
-    domain: 'Financial Services | LLM Applications | Generative AI',
-    detail:
-      'Developed LLM-powered AI solutions using LangChain and OpenAI APIs, including ingestion, embedding and retrieval pipelines connected to enterprise data sources. Implemented tool calling and API integrations for multi-step workflow automation. Benchmarked open-source and closed LLMs against classical machine-learning baselines using few-shot classification and chain-of-thought prompting. Translated business challenges into AI/ML solution components and presented findings to technical and non-technical audiences, contributing to a 19% increase in engagement response rates. Contributed to responsible AI governance, safety checks and compliance controls.',
-    tools:
-      'Python · LangChain · OpenAI APIs · LLMs · Prompt Engineering · RAG · Embeddings · Few-shot Classification · Responsible AI',
-  },
-  {
-    role: 'Data Scientist',
-    company: 'MUFG',
-    date: 'Aug 2022 — Jul 2024',
-    domain: 'Financial Services | NLP | Data Engineering',
-    detail:
-      'Built foundational AI pipeline infrastructure and NLP solutions in Python, developing text-classification, embedding and entity-extraction workflows. Built scalable data pipelines using Python, SQL and Apache Spark on Databricks, preparing and indexing datasets for machine-learning model training, developing ETL workflows and integrating model outputs into enterprise operational systems. Experimented with emerging open-source models and retrieval techniques and contributed to internal knowledge sharing on GenAI and LLM developments.',
-    tools:
-      'Python · SQL · Apache Spark · Databricks · NLP · Text Classification · Embeddings · Entity Extraction · ETL',
-  },
-  {
-    role: 'Data Scientist',
-    company: 'HDFC Bank',
-    date: 'Mar 2021 — Jul 2022',
-    domain: 'Retail Banking | Analytics | Machine Learning',
-    detail:
-      'Delivered analytical solutions for retail banking product and strategy teams by gathering requirements, designing AI/ML solution components and presenting findings to non-technical stakeholders. Developed NLP and text-classification workflows in Python and ETL pipelines on Databricks to prepare datasets for machine-learning model training. Collaborated with data engineers, product managers and business stakeholders, documenting reusable patterns and methodologies.',
-    tools:
-      'Python · SQL · Databricks · NLP · Text Classification · ETL · Machine Learning · Stakeholder Collaboration',
-  },
+  { company: 'Humana', role: 'Data Scientist', date: 'Sep 2025 — Present', domain: 'Healthcare · Agentic AI · LLM & RAG Systems', detail: 'Designed an enterprise RAG-based LLM system with LangChain, LangGraph and AWS Bedrock. Built ingestion, embedding, vector retrieval and generation workflows; integrated OpenAI, Anthropic and Bedrock APIs with healthcare data sources. Developed multi-step reasoning agents with tool calling, memory and routing logic, reducing analyst research turnaround by four business days. Built LLM evaluation and benchmarking workflows, and improved content classification accuracy by 17% through prompt optimization.', stack: 'Python · LangChain · LangGraph · AWS Bedrock · OpenAI · Anthropic · RAG · Vector Search' },
+  { company: 'Capital One', role: 'Data Scientist', date: 'Mar 2025 — Aug 2025', domain: 'Financial Services · LLM Applications · Generative AI', detail: 'Developed LLM-powered solutions using LangChain and OpenAI APIs, including ingestion, embeddings, retrieval pipelines, tool calling and API integrations. Benchmarked open-source and closed LLMs against classical ML baselines using few-shot classification and prompting techniques. Contributed to a 19% increase in engagement response rates and supported responsible AI governance and compliance controls.', stack: 'Python · LangChain · OpenAI APIs · LLMs · Prompt Engineering · RAG · Responsible AI' },
+  { company: 'MUFG', role: 'Data Scientist', date: 'Aug 2022 — Jul 2024', domain: 'Financial Services · NLP · Data Engineering', detail: 'Built Python-based AI pipelines and NLP solutions for text classification, embeddings and entity extraction. Developed scalable data pipelines using SQL, Apache Spark and Databricks, preparing and indexing datasets for model training, building ETL workflows and integrating model outputs into enterprise systems.', stack: 'Python · SQL · Apache Spark · Databricks · NLP · Embeddings · ETL' },
+  { company: 'HDFC Bank', role: 'Data Scientist', date: 'Mar 2021 — Jul 2022', domain: 'Retail Banking · Analytics · Machine Learning', detail: 'Delivered analytical solutions for retail banking teams by gathering requirements, designing AI/ML components and presenting findings to stakeholders. Developed NLP and text-classification workflows in Python and ETL pipelines on Databricks, collaborating with data engineers and product teams.', stack: 'Python · SQL · Databricks · NLP · Text Classification · Machine Learning' },
 ];
 
 const projects = [
-  {
-    name: 'Retail Demand Forecasting & Inventory Analytics',
-    type: 'Forecasting',
-    detail:
-      'End-to-end demand forecasting on retail data, including demand-pattern analysis and feature engineering to support inventory planning.',
-    tools: 'Python · SQL · pandas · NumPy · Spark',
-  },
-  {
-    name: 'Hybrid Product Recommendation Engine',
-    type: 'Recommender systems',
-    detail:
-      'Hybrid recommendation engine combining SVD matrix-factorization predictions with additional models and cold-start handling.',
-    tools: 'Python · SVD / Matrix Factorization · NNLS',
-  },
-  {
-    name: 'Retail Sales Analytics Pipeline',
-    type: 'Analytics engineering',
-    detail:
-      'Analytics pipeline that transforms retail sales data into Power BI dashboards for business reporting.',
-    tools: 'Python · DuckDB · Power BI',
-  },
-  {
-    name: 'Computer Vision Suite',
-    type: 'Computer vision',
-    detail:
-      'Computer-vision applications including hand-gesture recognition, object detection and an air-canvas drawing tool.',
-    tools: 'Python · OpenCV',
-  },
-  {
-    name: 'Bank Management System',
-    type: 'Web application',
-    detail:
-      'Bank management web application built with Flask and deployed on Render.',
-    tools: 'Python · Flask · Render',
-  },
+  { n: '01', type: 'FORECASTING', name: 'Retail Demand Forecasting', description: 'Demand-pattern analysis and feature engineering to support inventory planning and data-driven retail decisions.', stack: 'Python · SQL · pandas · NumPy · Spark', icon: '↗' },
+  { n: '02', type: 'RECOMMENDER SYSTEMS', name: 'Hybrid Product Recommendation Engine', description: 'A hybrid recommendation approach combining SVD matrix-factorization predictions with cold-start handling.', stack: 'Python · SVD · Matrix Factorization · NNLS', icon: '✳' },
+  { n: '03', type: 'ANALYTICS ENGINEERING', name: 'Retail Sales Analytics Pipeline', description: 'A data pipeline that transforms retail sales data into clear Power BI dashboards for business reporting.', stack: 'Python · DuckDB · Power BI', icon: '▥' },
+  { n: '04', type: 'COMPUTER VISION', name: 'Computer Vision Suite', description: 'Computer-vision applications for hand-gesture recognition, object detection and an air-canvas drawing tool.', stack: 'Python · OpenCV', icon: '⌘' },
+  { n: '05', type: 'WEB APPLICATION', name: 'Bank Management System', description: 'A bank management web application built with Flask and deployed on Render.', stack: 'Python · Flask · Render', icon: '◇' },
 ];
 
-const skills = [
-  ['Programming & analytics', 'Python, SQL, R, pandas, NumPy, scikit-learn, XGBoost, statsmodels'],
-  ['Agentic AI & LLMs', 'LLMs, Agentic AI, multi-step reasoning agents, LangChain, LangGraph, tool calling, memory and routing logic'],
-  ['RAG & NLP', 'RAG, vector search, embeddings, knowledge retrieval, text classification, entity extraction, sentiment analysis'],
-  ['LLM platforms & techniques', 'OpenAI, Anthropic/Claude, Hugging Face, AWS Bedrock, prompt engineering, few-shot prompting, fine-tuning concepts'],
-  ['Machine learning & statistics', 'Random Forest, XGBoost, GLMs, classification, regression, anomaly detection, feature engineering, predictive modeling, A/B testing, causal inference'],
-  ['Data engineering', 'Apache Spark, Apache Airflow, Databricks, ETL pipelines, large-scale data pipelines, API development, microservices integration'],
-  ['Cloud & databases', 'AWS SageMaker, Athena, Bedrock, S3, Azure, Snowflake, BigQuery'],
-  ['Model quality & delivery', 'Model evaluation and benchmarking, deployment and monitoring, computational reproducibility, Responsible AI, governance, guardrails'],
-  ['Visualization & collaboration', 'Tableau, Power BI, Looker, technical documentation, stakeholder communication, mentoring'],
+const skillGroups = [
+  ['AI & LLM Engineering', 'Agentic AI, LangChain, LangGraph, RAG, vector search, embeddings, tool calling, memory and routing, OpenAI, Anthropic, Hugging Face, AWS Bedrock'],
+  ['Machine Learning', 'scikit-learn, XGBoost, Random Forest, GLMs, classification, regression, anomaly detection, feature engineering, predictive modeling, A/B testing'],
+  ['Programming & Data', 'Python, SQL, R, pandas, NumPy, Apache Spark, Databricks, Airflow, ETL pipelines, APIs and microservices'],
+  ['Cloud & Platforms', 'AWS SageMaker, Athena, Bedrock, S3, Azure, Snowflake, BigQuery'],
+  ['Model Quality & Delivery', 'Model evaluation, benchmarking, deployment, monitoring, reproducibility, Responsible AI, governance and guardrails'],
+  ['Visualization & Collaboration', 'Tableau, Power BI, Looker, technical documentation, stakeholder communication and mentoring'],
 ];
 
 export default function Home() {
+  useEffect(() => {
+    const items = document.querySelectorAll<HTMLElement>('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    items.forEach((item) => observer.observe(item));
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <main>
-      <header className="site-header wrap">
-        <a className="wordmark" href="#top">OBED UR RAHMAN<span>.</span></a>
-        <nav aria-label="Main navigation">
-          <a href="#about">About</a>
-          <a href="#experience">Experience</a>
-          <a href="#projects">Projects</a>
-          <a href="#skills">Skills</a>
-          <a href="#contact">Contact</a>
-        </nav>
-        <a className="header-link" href="mailto:obedurrahman984977@gmail.com">
-          Get in touch <ArrowUpRight size={15} />
-        </a>
+    <main id="top">
+      <div className="ambient ambient-one" /><div className="ambient ambient-two" />
+      <header className="nav-shell">
+        <a className="brand" href="#top">OBED<span>.</span></a>
+        <nav aria-label="Main navigation"><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a></nav>
+        <a className="nav-cta" href="#contact">Let&apos;s connect <ArrowUpRight size={16}/></a>
       </header>
 
-      <section className="intro wrap" id="top">
-        <div className="intro-copy">
-          <p className="overline">DATA SCIENCE · AGENTIC AI · GENERATIVE AI</p>
-          <h1>Obed Ur Rahman</h1>
-          <p className="role-line">
-            Data Scientist | AI/ML Engineer | Agentic AI and LLM Systems
-          </p>
-          <p className="intro-text">
-            I build AI/ML solutions, LLM-powered applications, RAG architectures
-            and autonomous multi-step AI workflows. My experience spans
-            healthcare and regulated financial services, with a focus on
-            reliable pipelines, model evaluation and practical enterprise use.
-          </p>
-          <div className="intro-links">
-            <a className="solid-link" href="#experience">
-              Explore my experience <ArrowUpRight size={16} />
-            </a>
-            <a className="text-link" href="/resume.pdf" download>
-              <Download size={16} /> Download résumé
-            </a>
-          </div>
-          <div className="location">
-            <MapPin size={15} /> New York, United States <span>·</span>
-            <a href="mailto:obedurrahman984977@gmail.com">obedurrahman984977@gmail.com</a>
-          </div>
+      <section className="hero page-width">
+        <div className="hero-copy">
+          <div className="availability"><span className="pulse-dot"/> OPEN TO DATA & AI OPPORTUNITIES</div>
+          <p className="eyebrow">DATA SCIENCE <i>✳</i> GENERATIVE AI <i>✳</i> MACHINE LEARNING</p>
+          <h1>Turning data<br/>into <span className="gradient-text">intelligence.</span></h1>
+          <div className="rotating-line"><span>I am a</span><div className="role-window"><div className="role-track">{roles.map((role) => <strong key={role}>{role}</strong>)}</div></div></div>
+          <p className="hero-description">I build AI/ML solutions, LLM-powered applications, RAG architectures and autonomous multi-step workflows. My experience spans healthcare and financial services, with a focus on reliable systems and measurable impact.</p>
+          <div className="hero-actions"><a className="button button-primary" href="#experience">Explore my work <ArrowUpRight size={17}/></a><a className="button button-quiet" href="/resume.pdf" download><Download size={17}/> Download résumé</a></div>
+          <div className="hero-meta"><span><MapPin size={15}/> New York, USA</span><a href="mailto:obedurrahman984977@gmail.com"><Mail size={15}/> obedurrahman984977@gmail.com</a></div>
         </div>
-        <aside className="intro-note">
-          <Image
-            className="profile-photo"
-            src="/obed-profile.jpeg"
-            alt="Obed Ur Rahman, professional portrait"
-            width={420}
-            height={560}
-            priority
-          />
-          <span className="note-label">CURRENT FOCUS</span>
-          <p>Agentic AI<br />LLMs &amp; RAG<br />NLP<br />Model Evaluation</p>
-          <span className="note-rule" />
-          <span className="note-small">M.S. Data Science<br />Fairfield University</span>
-        </aside>
+        <div className="hero-visual">
+          <div className="orbit orbit-a"/><div className="orbit orbit-b"/>
+          <div className="portrait-frame"><Image src="/obed-profile.jpeg" alt="Obed Ur Rahman" width={520} height={650} priority className="portrait"/></div>
+          <div className="float-card float-card-top"><span className="float-icon"><BrainCircuit size={19}/></span><span><b>AI / ML</b><small>Building intelligent systems</small></span></div>
+          <div className="float-card float-card-bottom"><span className="status-bars"><i/><i/><i/><i/></span><span><b>LLMs + RAG</b><small>From retrieval to reasoning</small></span></div>
+          <div className="hero-index">01 / 05 <span>—</span> PORTFOLIO</div>
+        </div>
+        <a className="scroll-cue" href="#about"><span>SCROLL TO EXPLORE</span><ArrowDown size={15}/></a>
       </section>
 
-      <div className="fact-strip">
-        <div className="wrap facts">
-          <div><strong>~5 years</strong><span>AI/ML and data science experience</span></div>
-          <div><strong>Healthcare · Finance</strong><span>Industry experience</span></div>
-          <div><strong>M.S.</strong><span>Data Science · Fairfield University</span></div>
-        </div>
-      </div>
+      <section className="metrics page-width reveal"><div><strong>~5</strong><span>Years in data & AI</span></div><div><strong>04</strong><span>Professional teams</span></div><div><strong>LLM</strong><span>Agentic AI & RAG focus</span></div><div><strong>M.S.</strong><span>Data Science · Fairfield</span></div></section>
 
-      <section className="section wrap" id="about">
-        <div className="section-head"><span>01</span><p>ABOUT</p></div>
-        <div className="about-grid">
-          <h2>Building useful AI.<br /><i>Grounded in data.</i></h2>
-          <div className="body-copy">
-            <p>
-              I am a Data Scientist focused on designing, implementing and
-              evaluating machine-learning systems, LLM-powered applications,
-              retrieval-augmented generation and agentic AI workflows.
-            </p>
-            <p>
-              My professional experience includes healthcare AI at Humana and
-              generative AI solutions in financial services at Capital One,
-              alongside NLP and data engineering work at MUFG and HDFC Bank.
-              I work across the solution lifecycle: understanding requirements,
-              preparing data, building and evaluating models, and communicating
-              results to technical and business stakeholders.
-            </p>
-            <p>
-              I hold an M.S. in Data Science from Fairfield University, where
-              I also supported programming and algorithms courses as a
-              Teaching Assistant and Graduate Assistant.
-            </p>
-          </div>
-        </div>
-      </section>
+      <section className="section page-width reveal" id="about"><div className="section-kicker"><span>01</span> ABOUT ME</div><div className="about-layout"><h2>Curious by nature.<br/><span className="serif-accent">Engineer by practice.</span></h2><div className="about-copy"><p className="lead-copy">I’m a Data Scientist focused on designing, implementing and evaluating machine-learning systems, LLM applications and agentic AI workflows.</p><p>My work spans healthcare AI at Humana, generative AI in financial services at Capital One, and NLP and data engineering at MUFG and HDFC Bank. I work across the solution lifecycle—from understanding business needs and preparing data to building models, evaluating performance and communicating results.</p><p>I hold an M.S. in Data Science from Fairfield University, where I also supported programming and algorithms courses as a Teaching Assistant and Graduate Assistant.</p><div className="about-tags"><span><Sparkles size={14}/> Practical AI</span><span><Code2 size={14}/> Python-first</span><span><BriefcaseBusiness size={14}/> Enterprise focus</span></div></div></div></section>
 
-      <section className="section wrap" id="experience">
-        <div className="section-head"><span>02</span><p>EXPERIENCE</p></div>
-        <h2 className="section-title">Professional experience</h2>
-        <div className="experience-list">
-          {experience.map((item) => (
-            <article className="experience-item" key={item.company}>
-              <div className="experience-company">{item.company}</div>
-              <div className="experience-detail">
-                <h3>{item.role}</h3>
-                <p className="domain-line"><strong>Domain:</strong> {item.domain}</p>
-                <p>{item.detail}</p>
-                <div className="tools-line">{item.tools}</div>
-              </div>
-              <time>{item.date}</time>
-            </article>
-          ))}
-        </div>
-        <div className="university-row">
-          <div>
-            <h3>Fairfield University</h3>
-            <p>Teaching Assistant · Graduate Assistant, International Studies Program</p>
-          </div>
-          <p>
-            Programming, Python, algorithms, student support and academic
-            program coordination.
-          </p>
-        </div>
-      </section>
+      <section className="section page-width reveal" id="experience"><div className="section-kicker"><span>02</span> CAREER JOURNEY</div><div className="section-heading"><h2>Experience that <span className="serif-accent">moves ideas forward.</span></h2><p>Building data products and AI systems across healthcare and financial services.</p></div><div className="timeline">{experience.map((item, i) => <article className="timeline-item" key={item.company}><div className="timeline-marker">0{i + 1}</div><div className="timeline-main"><div className="timeline-top"><div><h3>{item.company}</h3><p className="job-title">{item.role}</p></div><time>{item.date}</time></div><p className="domain-label">{item.domain}</p><p className="timeline-description">{item.detail}</p><div className="stack-line">{item.stack}</div></div></article>)}</div><div className="education-note"><span>ALSO</span><div><b>Fairfield University</b><p>Teaching Assistant · Graduate Assistant, International Studies Program</p></div><span className="education-degree">M.S. Data Science · May 2026</span></div></section>
 
-      <section className="section wrap" id="projects">
-        <div className="section-head"><span>03</span><p>PROJECTS</p></div>
-        <div className="work-heading">
-          <h2 className="section-title">Selected projects</h2>
-          <p>Independent projects in forecasting, recommender systems, analytics engineering, computer vision and web development.</p>
-        </div>
-        <div className="work-list">
-          {projects.map((item, i) => (
-            <article className="work-item" key={item.name}>
-              <span className="work-number">0{i + 1}</span>
-              <div>
-                <p className="work-type">{item.type.toUpperCase()}</p>
-                <h3>{item.name}</h3>
-                <p className="work-description">{item.detail}</p>
-                <div className="tools-line">{item.tools}</div>
-              </div>
-              <span className="work-status">Personal project</span>
-            </article>
-          ))}
-        </div>
-      </section>
+      <section className="section page-width reveal" id="projects"><div className="section-kicker"><span>03</span> SELECTED WORK</div><div className="section-heading"><h2>Ideas made <span className="serif-accent">tangible.</span></h2><p>A selection of independent projects across analytics, machine learning and application development.</p></div><div className="project-grid">{projects.map((project) => <article className="project-card" key={project.n}><div className="project-card-top"><span>{project.n} / 05</span><span className="project-symbol">{project.icon}</span></div><p className="project-type">{project.type}</p><h3>{project.name}</h3><p className="project-description">{project.description}</p><div className="project-stack">{project.stack}</div><div className="project-card-line"/></article>)}</div></section>
 
-      <section className="section wrap" id="skills">
-        <div className="section-head"><span>04</span><p>TOOLKIT</p></div>
-        <h2 className="section-title">Skills &amp; tools</h2>
-        <div className="skills-list">
-          {skills.map(([name, detail], i) => (
-            <div className="skill-row" key={name}>
-              <span>{String(i + 1).padStart(2, '0')}</span>
-              <h3>{name}</h3>
-              <p>{detail}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+      <section className="section page-width reveal" id="skills"><div className="section-kicker"><span>04</span> MY TOOLKIT</div><div className="section-heading"><h2>Tools for <span className="serif-accent">meaningful impact.</span></h2><p>A practical mix of engineering, modeling and communication skills.</p></div><div className="skills-grid">{skillGroups.map(([name, detail], i) => <article className="skill-card" key={name}><span>0{i + 1}</span><h3>{name}</h3><p>{detail}</p></article>)}</div></section>
 
-      <section className="education wrap">
-        <div className="section-head"><span>05</span><p>EDUCATION</p></div>
-        <div className="education-row">
-          <div>
-            <h3>M.S. in Data Science</h3>
-            <p>Fairfield University · Connecticut, United States · May 2026</p>
-          </div>
-        </div>
-      </section>
+      <section className="education-band page-width reveal"><div><p className="section-kicker">05 / EDUCATION</p><h2>Learning never<br/><span className="serif-accent">stops evolving.</span></h2></div><div className="education-detail"><span className="education-mark">FU</span><div><h3>Fairfield University</h3><p>Master of Science in Data Science</p><span>Fairfield, Connecticut · May 2026</span></div></div></section>
 
-      <section className="contact wrap" id="contact">
-        <p className="overline">CONTACT</p>
-        <h2>Let’s talk about<br />building useful AI.</h2>
-        <p className="contact-copy">
-          Open to Data Scientist, AI/ML Engineer and GenAI opportunities, and
-          conversations about agentic AI, LLM systems, machine learning and
-          data science.
-        </p>
-        <a className="solid-link" href="mailto:obedurrahman984977@gmail.com">
-          Email Obed <ArrowUpRight size={16} />
-        </a>
-        <div className="social-links">
-          <a href="mailto:obedurrahman984977@gmail.com"><Mail size={16} /> Email</a>
-          <a
-            href="https://www.linkedin.com/in/obed-ur-rahman-16377622a/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <Linkedin size={16} /> LinkedIn
-          </a>
-        </div>
-      </section>
+      <section className="contact-section page-width reveal" id="contact"><p className="eyebrow">HAVE A CHALLENGE IN MIND?</p><h2>Let’s build something<br/><span className="serif-accent">intelligent together.</span></h2><p>Open to Data Scientist, AI/ML Engineer and GenAI opportunities, and conversations about agentic AI, LLM systems and applied machine learning.</p><div className="contact-actions"><a className="button button-primary" href="mailto:obedurrahman984977@gmail.com">Start a conversation <ArrowUpRight size={17}/></a><a className="social-link" href="https://www.linkedin.com/in/obed-ur-rahman-16377622a/" target="_blank" rel="noreferrer"><Linkedin size={17}/> LinkedIn <ArrowUpRight size={14}/></a></div></section>
 
-      <footer className="wrap">
-        <span>© {new Date().getFullYear()} Obed Ur Rahman</span>
-        <span>Personal portfolio · Updated December 2026</span>
-      </footer>
+      <footer className="footer page-width"><a className="brand" href="#top">OBED<span>.</span></a><span>Designed with purpose · © {new Date().getFullYear()} Obed Ur Rahman</span><a href="#top">Back to top ↑</a></footer>
     </main>
   );
 }
